@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JBrille Digital Library – Financial eBooks for Filipinos</title>
+<meta name="description" content="Transform your financial future with practical eBooks on saving money, budgeting, OFW financial management, and entrepreneurship. By Jao Brille M. Ubias."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:   #0B2447;
+  --blue:   #19376D;
+  --mid:    #1A5276;
+  --gold:   #C9973A;
+  --gold2:  #F0C060;
+  --cream:  #FDF8F0;
+  --white:  #FFFFFF;
+  --gray:   #6B7280;
+  --light:  #F3F4F6;
+  --dark:   #111827;
+  --shadow: 0 4px 30px rgba(11,36,71,.13);
+  --rad:    14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--light)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ── Utility ── */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.95rem;cursor:pointer;transition:all .3s;border:none;text-decoration:none;white-space:nowrap}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);box-shadow:0 4px 20px rgba(201,151,58,.35)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,151,58,.5)}
+.btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.5)}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:var(--white)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-navy:hover{background:var(--blue);transform:translateY(-2px)}
+.tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.section-label{font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:16px}
+.section-sub{color:var(--gray);font-size:1.05rem;line-height:1.7;max-width:580px}
+.grid{display:grid;gap:24px}
+
+/* ── NAVBAR ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 24px;transition:all .3s}
+nav.scrolled{background:rgba(11,36,71,.97);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,.2)}
+.nav-inner{max-width:1200px;margin:0 auto;height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;color:var(--navy)}
+.logo-text{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--white);line-height:1.1}
+.logo-text span{display:block;font-family:'DM Sans',sans-serif;font-size:.65rem;font-weight:400;letter-spacing:.12em;color:rgba(255,255,255,.6);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:var(--navy);padding:24px;flex-direction:column;gap:20px;z-index:999;border-top:1px solid rgba(255,255,255,.1)}
+.mobile-menu a{color:rgba(255,255,255,.85);text-decoration:none;font-size:1rem;font-weight:500;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile-menu.open{display:flex}
+
+/* ── HERO ── */
+#home{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 50%,var(--mid) 100%);position:relative;overflow:hidden;display:flex;align-items:center;padding-top:70px}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-circle{position:absolute;border-radius:50%;opacity:.07}
+.hc1{width:700px;height:700px;background:var(--gold);top:-200px;right:-150px}
+.hc2{width:400px;height:400px;background:var(--gold2);bottom:-100px;left:-100px}
+.hc3{width:200px;height:200px;background:var(--white);top:40%;right:20%}
+.hero-grid-pattern{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto;padding:80px 24px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,151,58,.2);border:1px solid rgba(201,151,58,.4);border-radius:50px;padding:8px 16px;margin-bottom:24px}
+.hero-badge span{font-size:.8rem;font-weight:600;color:var(--gold2);letter-spacing:.05em}
+.hero-badge::before{content:'🇵🇭';font-size:.9rem}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:20px}
+.hero-title em{font-style:normal;color:var(--gold2)}
+.hero-sub{color:rgba(255,255,255,.75);font-size:1.1rem;line-height:1.7;margin-bottom:36px;max-width:500px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
+.stat{border-left:2px solid var(--gold);padding-left:14px}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--white)}
+.stat-label{font-size:.8rem;color:rgba(255,255,255,.55);margin-top:2px}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.book-stack{position:relative;width:300px;height:380px;margin:0 auto}
+.book-card{position:absolute;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);transition:transform .3s}
+.book-main{width:210px;height:280px;background:linear-gradient(135deg,#0D3B6E,#1A5276);left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;border:1px solid rgba(201,151,58,.3)}
+.book-main::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.6));border-radius:12px}
+.book-behind1{width:190px;height:260px;background:linear-gradient(135deg,#C9973A,#F0C060);right:10px;top:50%;transform:translateY(-50%) rotate(6deg);z-index:2}
+.book-behind2{width:175px;height:240px;background:linear-gradient(135deg,#1B4F72,#2E86C1);left:10px;top:50%;transform:translateY(-50%) rotate(-8deg);z-index:1}
+.book-title{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);line-height:1.3}
+.book-author{position:relative;z-index:1;font-size:.7rem;color:rgba(255,255,255,.6);margin-top:6px}
+.book-price-badge{position:absolute;top:-12px;right:-12px;background:var(--gold);color:var(--navy);font-weight:800;font-size:.85rem;padding:8px 14px;border-radius:50px;z-index:4;box-shadow:0 4px 15px rgba(201,151,58,.4)}
+.floating-tag{position:absolute;background:var(--white);border-radius:10px;padding:10px 14px;box-shadow:0 8px 25px rgba(0,0,0,.15);z-index:5;animation:float 3s ease-in-out infinite}
+.ft1{top:20px;right:-20px;animation-delay:0s}
+.ft2{bottom:40px;left:-30px;animation-delay:1.5s}
+.floating-tag .ft-icon{font-size:1.1rem}
+.floating-tag .ft-text{font-size:.75rem;font-weight:600;color:var(--navy);margin-top:2px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--cream);border-bottom:1px solid rgba(201,151,58,.2);padding:16px 24px}
+.trust-bar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--navy)}
+.trust-item span:first-child{font-size:1.1rem}
+
+/* ── FEATURED BOOKS ── */
+#shop{padding:100px 0;background:var(--white)}
+.shop-header{text-align:center;margin-bottom:48px}
+.shop-header .section-sub{margin:0 auto 32px}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.filter-btn{padding:8px 20px;border-radius:50px;border:2px solid var(--light);background:var(--white);color:var(--gray);font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.filter-btn.active,.filter-btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.books-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.book-item{background:var(--white);border-radius:var(--rad);border:1px solid var(--light);overflow:hidden;transition:all .3s;position:relative}
+.book-item:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.book-cover{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.book-cover-inner{width:130px;height:175px;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;position:relative;box-shadow:0 12px 35px rgba(0,0,0,.3)}
+.book-cover-inner::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.55));border-radius:8px}
+.cover-title{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;color:var(--white);line-height:1.3}
+.cover-sub{position:relative;z-index:1;font-size:.6rem;color:rgba(255,255,255,.65);margin-top:3px}
+.bestseller-tag{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--navy);font-size:.65rem;font-weight:800;padding:4px 10px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase}
+.book-info{padding:18px}
+.book-category-tag{font-size:.7rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.book-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.3}
+.book-desc{font-size:.82rem;color:var(--gray);line-height:1.5;margin-bottom:14px}
+.book-footer{display:flex;align-items:center;justify-content:space-between}
+.book-price{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--navy)}
+.book-price s{font-size:.9rem;color:var(--gray);font-weight:400;margin-left:6px;font-family:'DM Sans',sans-serif}
+.buy-btn{padding:8px 18px;border-radius:50px;background:var(--navy);color:var(--white);font-size:.8rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'DM Sans',sans-serif}
+.buy-btn:hover{background:var(--gold);color:var(--navy)}
+.stars{color:var(--gold);font-size:.8rem;margin-bottom:4px}
+
+/* ── PRODUCT MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:20px;max-width:820px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:var(--light);border:none;border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;z-index:1;display:flex;align-items:center;justify-content:center}
+.modal-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:0}
+.modal-left{background:linear-gradient(135deg,var(--navy),var(--blue));padding:40px 30px;border-radius:20px 0 0 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.modal-cover{width:150px;height:200px;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative}
+.modal-cover::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.6));border-radius:10px}
+.modal-cover .cover-title{font-size:.9rem}
+.modal-badges{display:flex;flex-direction:column;gap:10px;width:100%}
+.modal-badge{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px}
+.modal-badge span:first-child{font-size:1.1rem}
+.modal-badge .mb-text{font-size:.78rem;color:rgba(255,255,255,.8);font-weight:500}
+.modal-right{padding:36px 32px}
+.modal-cat{font-size:.75rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--navy);line-height:1.25;margin-bottom:12px}
+.modal-rating{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.modal-desc{font-size:.9rem;color:var(--gray);line-height:1.7;margin-bottom:20px}
+.modal-takeaways h4{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:10px}
+.takeaway-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.takeaway-list li{font-size:.83rem;color:var(--dark);display:flex;align-items:flex-start;gap:8px}
+.takeaway-list li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;margin-top:1px}
+.modal-price-row{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:16px;background:var(--cream);border-radius:10px}
+.modal-price{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--navy)}
+.modal-price s{font-size:1rem;color:var(--gray);font-weight:400;font-family:'DM Sans',sans-serif;margin-left:4px}
+.modal-save{background:rgba(201,151,58,.15);color:var(--gold);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:20px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.wishlist-btn{padding:14px;border-radius:50px;border:2px solid var(--light);background:var(--white);cursor:pointer;font-size:1rem;transition:all .2s}
+.wishlist-btn:hover{border-color:var(--gold);background:rgba(201,151,58,.08)}
+.payment-icons{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.payment-icon{background:var(--light);border-radius:6px;padding:4px 10px;font-size:.72rem;font-weight:700;color:var(--navy)}
+
+/* ── BENEFITS ── */
+#benefits{padding:100px 0;background:var(--navy);position:relative;overflow:hidden}
+#benefits::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(201,151,58,.15),transparent 70%)}
+.benefits-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.benefit-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--rad);padding:28px;transition:all .3s}
+.benefit-card:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.benefit-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:18px}
+.benefit-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:8px}
+.benefit-desc{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.6}
+
+/* ── TESTIMONIALS ── */
+#testimonials{padding:100px 0;background:var(--cream)}
+.testimonials-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.testimonial-card{background:var(--white);border-radius:var(--rad);padding:28px;box-shadow:0 4px 20px rgba(11,36,71,.07);position:relative}
+.testimonial-card::before{content:'"';font-family:'Playfair Display',serif;font-size:5rem;color:var(--gold);opacity:.2;position:absolute;top:-10px;left:20px;line-height:1}
+.t-text{font-size:.9rem;color:var(--gray);line-height:1.7;margin-bottom:20px;position:relative;z-index:1}
+.t-author{display:flex;align-items:center;gap:12px}
+.t-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:.9rem;flex-shrink:0}
+.t-name{font-weight:700;font-size:.9rem;color:var(--navy)}
+.t-role{font-size:.78rem;color:var(--gray)}
+
+/* ── ABOUT ── */
+#about{padding:100px 0;background:var(--white)}
+.about-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:70px;align-items:center}
+.about-visual{position:relative}
+.author-card{background:linear-gradient(135deg,var(--navy),var(--blue));border-radius:20px;padding:48px 36px;text-align:center;position:relative;overflow:hidden}
+.author-card::before{content:'';position:absolute;bottom:-60px;right:-60px;width:200px;height:200px;background:rgba(201,151,58,.15);border-radius:50%}
+.author-avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:800;color:var(--navy);border:4px solid rgba(255,255,255,.2)}
+.author-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:6px}
+.author-title{font-size:.82rem;color:rgba(255,255,255,.6);margin-bottom:20px}
+.author-quote{font-size:.85rem;color:rgba(255,255,255,.8);line-height:1.6;font-style:italic;border-top:1px solid rgba(255,255,255,.1);padding-top:18px}
+.author-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1);border-radius:10px;margin-top:20px;overflow:hidden}
+.a-stat{background:rgba(255,255,255,.06);padding:14px 8px;text-align:center}
+.a-stat-num{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold2)}
+.a-stat-label{font-size:.68rem;color:rgba(255,255,255,.5);margin-top:2px}
+.about-content .mission{background:linear-gradient(135deg,rgba(201,151,58,.1),rgba(201,151,58,.05));border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:20px 24px;margin:24px 0}
+.mission-label{font-size:.75rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.mission-text{font-size:1rem;color:var(--navy);font-weight:600;line-height:1.5;font-style:italic}
+
+/* ── BLOG ── */
+#blog{padding:100px 0;background:var(--light)}
+.blog-grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.blog-card{background:var(--white);border-radius:var(--rad);overflow:hidden;transition:all .3s;border:1px solid var(--light)}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.blog-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+.blog-tag{position:absolute;top:14px;left:14px;background:var(--navy);color:var(--white);font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em}
+.blog-body{padding:22px}
+.blog-date{font-size:.75rem;color:var(--gray);margin-bottom:8px}
+.blog-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:10px;line-height:1.35}
+.blog-excerpt{font-size:.83rem;color:var(--gray);line-height:1.6;margin-bottom:14px}
+.blog-read{font-size:.82rem;font-weight:700;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:4px}
+.blog-read:hover{gap:8px}
+
+/* ── NEWSLETTER ── */
+.newsletter{padding:80px 0;background:linear-gradient(135deg,var(--navy),var(--blue))}
+.newsletter-inner{max-width:600px;margin:0 auto;text-align:center;padding:0 24px}
+.newsletter .section-title{color:var(--white)}
+.newsletter p{color:rgba(255,255,255,.7);margin-bottom:32px;font-size:1rem}
+.nl-form{display:flex;gap:12px;max-width:480px;margin:0 auto}
+.nl-input{flex:1;padding:14px 20px;border-radius:50px;border:none;font-family:'DM Sans',sans-serif;font-size:.95rem;outline:none}
+.nl-input::placeholder{color:#9CA3AF}
+.nl-note{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:12px}
+
+/* ── CONTACT ── */
+#contact{padding:100px 0;background:var(--cream)}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-form{background:var(--white);border-radius:20px;padding:40px;box-shadow:var(--shadow)}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px 16px;border:2px solid var(--light);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--dark);outline:none;transition:border-color .2s;background:var(--white)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--navy)}
+.form-group textarea{resize:vertical;min-height:120px}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--navy);margin-bottom:8px}
+.contact-info p{color:var(--gray);margin-bottom:28px;font-size:.9rem;line-height:1.6}
+.contact-items{display:flex;flex-direction:column;gap:16px;margin-bottom:32px}
+.contact-item{display:flex;align-items:center;gap:14px}
+.ci-icon{width:44px;height:44px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.ci-text{font-size:.88rem;color:var(--gray)}
+.ci-text strong{display:block;color:var(--navy);font-size:.9rem;margin-bottom:2px}
+.social-links{display:flex;gap:10px}
+.social-link{width:42px;height:42px;border-radius:10px;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1rem;transition:all .2s}
+.social-link:hover{background:var(--gold);color:var(--navy)}
+.faq{margin-top:40px}
+.faq h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:16px}
+.faq-item{border-bottom:1px solid var(--light);padding:16px 0}
+.faq-q{font-weight:600;font-size:.9rem;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-a{font-size:.85rem;color:var(--gray);line-height:1.6;margin-top:10px;display:none}
+.faq-a.open{display:block}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);padding:60px 0 0}
+.footer-inner{display:grid;grid-template-columns:1.8fr repeat(3,1fr);gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-brand .logo{margin-bottom:16px}
+.footer-brand p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.7;max-width:260px;margin-bottom:20px}
+.footer-col h4{font-size:.85rem;font-weight:700;color:var(--white);margin-bottom:16px;text-transform:uppercase;letter-spacing:.08em}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:.83rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-contact{display:flex;flex-direction:column;gap:10px}
+.footer-contact-item{font-size:.83rem;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:8px}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding:20px 0;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.8rem;color:rgba(255,255,255,.35)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:.8rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+.footer-legal a:hover{color:var(--gold)}
+
+/* ── POPUP ── */
+.popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:3000;display:none;align-items:center;justify-content:center;padding:20px}
+.popup-overlay.open{display:flex}
+.popup{background:var(--white);border-radius:20px;max-width:480px;width:100%;overflow:hidden;position:relative;animation:popIn .4s ease}
+@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.popup-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.9);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;z-index:1}
+.popup-top{background:linear-gradient(135deg,var(--navy),var(--blue));padding:36px 32px;text-align:center;position:relative}
+.popup-top::after{content:'🎁';font-size:3rem;display:block;margin-bottom:12px}
+.popup-top h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:8px}
+.popup-top p{font-size:.88rem;color:rgba(255,255,255,.7)}
+.popup-body{padding:28px 32px}
+.popup-body p{font-size:.9rem;color:var(--gray);margin-bottom:20px;text-align:center}
+.popup-input{width:100%;padding:12px 16px;border:2px solid var(--light);border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.92rem;margin-bottom:12px;outline:none}
+.popup-input:focus{border-color:var(--navy)}
+.popup-note{font-size:.75rem;color:var(--gray);text-align:center;margin-top:8px}
+
+/* ── CART ── */
+.cart-icon{position:fixed;bottom:24px;right:24px;z-index:500;background:var(--navy);color:var(--white);border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 20px rgba(11,36,71,.4);transition:all .2s}
+.cart-icon:hover{background:var(--gold);color:var(--navy);transform:scale(1.05)}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--gold);color:var(--navy);font-size:.65rem;font-weight:800;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.back-top{position:fixed;bottom:90px;right:24px;z-index:500;background:rgba(11,36,71,.8);color:var(--white);border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center;transition:all .2s}
+.back-top.show{display:flex}
+.back-top:hover{background:var(--navy)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:var(--white);padding:12px 24px;border-radius:50px;font-size:.88rem;font-weight:600;z-index:4000;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:40px;padding:60px 24px}
+  .hero-sub,.hero-buttons{margin-left:auto;margin-right:auto}
+  .hero-buttons{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-visual{order:-1}
+  .about-inner{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .modal-inner{grid-template-columns:1fr}
+  .modal-left{border-radius:20px 20px 0 0;padding:28px}
+  .modal-right{padding:24px}
+}
+@media(max-width:600px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-title{font-size:2rem}
+  .nl-form{flex-direction:column}
+  .footer-inner{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .book-stack{width:240px;height:300px}
+  .book-main{width:170px;height:220px}
+  .book-behind1{width:155px;height:200px}
+  .book-behind2{width:140px;height:185px}
+  .hero-badge::before{display:none}
+  .modal-actions{flex-direction:column}
+  .modal-actions .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">JB</div>
+      <div class="logo-text">JBrille Digital Library<span>Financial eBooks for Filipinos</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#shop" class="btn btn-gold" style="padding:10px 22px;font-size:.85rem">Browse eBooks</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">🏠 Home</a>
+  <a href="#shop" onclick="toggleMenu()">📚 Shop</a>
+  <a href="#about" onclick="toggleMenu()">👤 About</a>
+  <a href="#blog" onclick="toggleMenu()">📝 Blog</a>
+  <a href="#contact" onclick="toggleMenu()">✉️ Contact</a>
+  <a href="#shop" onclick="toggleMenu()" class="btn btn-gold" style="justify-content:center;margin-top:8px">Browse eBooks</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg">
+    <div class="hero-circle hc1"></div>
+    <div class="hero-circle hc2"></div>
+    <div class="hero-circle hc3"></div>
+    <div class="hero-grid-pattern"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><span>Trusted by Filipinos Worldwide</span></div>
+      <h1 class="hero-title">Transform Your<br/><em>Financial Future</em><br/>with Practical eBooks</h1>
+      <p class="hero-sub">Learn proven strategies for saving money, building wealth, managing debt, and growing your income — written specifically for Filipinos.</p>
+      <div class="hero-buttons">
+        <a href="#shop" class="btn btn-gold">📚 Shop eBooks</a>
+        <a href="#" class="btn btn-outline" onclick="showPopup()">🎁 Download Free Sample</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Readers</div></div>
+        <div class="stat"><div class="stat-num">12</div><div class="stat-label">eBooks Published</div></div>
+        <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="book-stack">
+        <div class="book-card book-behind2"></div>
+        <div class="book-card book-behind1"></div>
+        <div class="book-card book-main">
+          <div class="book-price-badge">₱199</div>
+          <div class="book-title">Balikbayan Blueprint</div>
+          <div class="book-author">Jao Brille M. Ubias</div>
+        </div>
+        <div class="floating-tag ft1">
+          <div class="ft-icon">⚡</div>
+          <div class="ft-text">Instant Download</div>
+        </div>
+        <div class="floating-tag ft2">
+          <div class="ft-icon">🔒</div>
+          <div class="ft-text">Secure Payment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><span>🔒</span> SSL Secured</div>
+    <div class="trust-item"><span>⚡</span> Instant Download</div>
+    <div class="trust-item"><span>💳</span> GCash · Maya · PayPal</div>
+    <div class="trust-item"><span>↩️</span> 7-Day Money-Back Guarantee</div>
+    <div class="trust-item"><span>📱</span> Read on Any Device</div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="container">
+    <div class="shop-header">
+      <div class="section-label">Our Collection</div>
+      <h2 class="section-title">Bestselling eBooks</h2>
+      <p class="section-sub">Practical, affordable, and written for real Filipinos. Every peso you invest in knowledge pays for itself.</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterBooks('all',this)">All</button>
+      <button class="filter-btn" onclick="filterBooks('finance',this)">💰 Finance</button>
+      <button class="filter-btn" onclick="filterBooks('budgeting',this)">📊 Budgeting</button>
+      <button class="filter-btn" onclick="filterBooks('ofw',this)">✈️ OFW Guides</button>
+      <button class="filter-btn" onclick="filterBooks('business',this)">🏢 Business</button>
+      <button class="filter-btn" onclick="filterBooks('investing',this)">📈 Investing</button>
+    </div>
+    <div class="grid books-grid" id="booksGrid"></div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px">
+      <div class="section-label" style="color:var(--gold2)">Why Choose Us</div>
+      <h2 class="section-title" style="color:var(--white)">Built for Filipino Success</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.6);margin:0 auto">Every eBook is crafted with the Filipino experience in mind — practical, relatable, and immediately actionable.</p>
+    </div>
+    <div class="grid benefits-grid">
+      <div class="benefit-card"><div class="benefit-icon">🇵🇭</div><div class="benefit-title">Made for Filipinos</div><div class="benefit-desc">Written with the Philippine context — local banks, OFW realities, peso-denominated strategies, and Filipino family dynamics.</div></div>
+      <div class="benefit-card"><div class="benefit-icon">⚡</div><div class="benefit-title">Instant Access</div><div class="benefit-desc">Pay and download immediately. No waiting, no shipping. Your eBook is ready within seconds of completing your purchase.</div></div>
+      <div class="benefit-card"><div class="benefit-icon">💡</div><div class="benefit-title">Actionable Strategies</div><div class="benefit-desc">No fluff. Every chapter gives you steps you can implement today — whether you're earning ₱15,000 or ₱150,000 a month.</div></div>
+      <div class="benefit-card"><div class="benefit-icon">💸</div><div class="benefit-title">Affordable Prices</div><div class="benefit-desc">Quality financial education doesn't have to cost a fortune. Our eBooks are priced so every Filipino can afford to invest in their future.</div></div>
+      <div class="benefit-card"><div class="benefit-icon">📱</div><div class="benefit-title">Read Anywhere</div><div class="benefit-desc">PDF format works on your phone, tablet, laptop, or computer. Read at home, on your commute, or during your break at work.</div></div>
+      <div class="benefit-card"><div class="benefit-icon">↩️</div><div class="benefit-title">Money-Back Guarantee</div><div class="benefit-desc">Not satisfied? We offer a 7-day money-back guarantee. Your satisfaction — and your financial growth — is our priority.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px">
+      <div class="section-label">Success Stories</div>
+      <h2 class="section-title">What Readers Are Saying</h2>
+    </div>
+    <div class="grid testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"Bilang OFW sa Dubai, hindi ko alam kung paano mag-ipon nang maayos. Ang Balikbayan Blueprint ay binago ang aking pananaw sa pera. Ngayon, may emergency fund na ako at namumuhunan na sa Pag-IBIG MP2!"</p>
+        <div class="t-author"><div class="t-avatar">MA</div><div><div class="t-name">Maria A.</div><div class="t-role">OFW, Dubai 🇦🇪</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"I was drowning in debt and didn't know how to start a business. The entrepreneurship guide gave me a clear step-by-step plan. Now I have a small online shop earning extra income every month!"</p>
+        <div class="t-author"><div class="t-avatar">RG</div><div><div class="t-name">Ramon G.</div><div class="t-role">Small Business Owner, Cebu 🏝️</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"The budgeting ebook is perfect for beginners like me. Simple, clear, and very Filipino. I followed the 50-30-20 guide and saved ₱30,000 in just 4 months. Sobrang worth it!"</p>
+        <div class="t-author"><div class="t-avatar">JL</div><div><div class="t-name">Joy L.</div><div class="t-role">Government Employee, Manila 🏙️</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"Galing ng nilalaman! Kaya kong basahin ng isang hapon lang at agad na may mga maisasagawa. Finally, may guide na para sa amin na gustong mag-invest pero hindi alam kung saan magsisimula."</p>
+        <div class="t-author"><div class="t-avatar">CJ</div><div><div class="t-name">Carlo J.</div><div class="t-role">Fresh Graduate, Davao 🌺</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"As a nurse in Saudi Arabia, managing money between two countries was confusing. This OFW guide clarified everything — remittance fees, Philippine investments, even the family dynamics around money."</p>
+        <div class="t-author"><div class="t-avatar">GS</div><div><div class="t-name">Grace S.</div><div class="t-role">Nurse, Saudi Arabia 🇸🇦</div></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"Affordable price, high-quality content. I've read ₱500 books that were less useful than this ₱199 ebook. Jao writes like he knows exactly what we're going through as ordinary Filipinos."</p>
+        <div class="t-author"><div class="t-avatar">BM</div><div><div class="t-name">Ben M.</div><div class="t-role">Teacher, Quezon City 🏫</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="author-card">
+          <div class="author-avatar">JB</div>
+          <div class="author-name">Jao Brille M. Ubias</div>
+          <div class="author-title">Government Employee · Small Business Owner · Financial Literacy Advocate</div>
+          <div class="author-quote">"Helping Filipinos achieve financial freedom through practical and affordable financial education."</div>
+          <div class="author-stats">
+            <div class="a-stat"><div class="a-stat-num">12+</div><div class="a-stat-label">eBooks</div></div>
+            <div class="a-stat"><div class="a-stat-num">500+</div><div class="a-stat-label">Readers</div></div>
+            <div class="a-stat"><div class="a-stat-num">4.9★</div><div class="a-stat-label">Rating</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">Meet the Author</div>
+        <h2 class="section-title">About Jao Brille M. Ubias</h2>
+        <p style="color:var(--gray);line-height:1.8;margin-bottom:16px;font-size:.95rem">Jao Brille M. Ubias is a dedicated government employee and small business owner with a deep passion for financial literacy, entrepreneurship, and personal development. Through years of experience in public service and business management, he has gained valuable insights into money management, budgeting, saving, and building additional sources of income.</p>
+        <p style="color:var(--gray);line-height:1.8;margin-bottom:24px;font-size:.95rem">Driven by a desire to help others achieve financial stability and success, Jao shares practical strategies and real-world lessons that readers can easily apply to their own lives. His writing is grounded in the Filipino experience — relatable, honest, and immediately actionable.</p>
+        <div class="mission">
+          <div class="mission-label">Our Mission</div>
+          <div class="mission-text">"Helping Filipinos achieve financial freedom through practical and affordable financial education."</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#shop" class="btn btn-gold">📚 Read His eBooks</a>
+          <a href="#contact" class="btn btn-navy">✉️ Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:16px">
+      <div>
+        <div class="section-label">Financial Insights</div>
+        <h2 class="section-title" style="margin-bottom:0">Latest Blog Posts</h2>
+      </div>
+      <a href="#blog" class="btn btn-navy" style="font-size:.85rem;padding:11px 22px">View All Articles →</a>
+    </div>
+    <div class="grid blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#0D2B5E,#1A4A8A)">💰<div class="blog-tag">Saving Money</div></div>
+        <div class="blog-body"><div class="blog-date">📅 June 1, 2026</div><div class="blog-title">10 Proven Ways Filipinos Can Save Money Every Month in 2026</div><p class="blog-excerpt">Practical tips tailored for the Filipino lifestyle — from groceries to transportation and utilities.</p><a href="#" class="blog-read">Read Article →</a></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#C9973A,#8B6914)">✈️<div class="blog-tag">OFW Success</div></div>
+        <div class="blog-body"><div class="blog-date">📅 May 28, 2026</div><div class="blog-title">How This OFW Saved ₱2 Million in 5 Years and Came Home for Good</div><p class="blog-excerpt">A real success story from a nurse who used the Balikbayan Blueprint to achieve financial freedom.</p><a href="#" class="blog-read">Read Article →</a></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#1B4F72,#2E86C1)">📊<div class="blog-tag">Budgeting</div></div>
+        <div class="blog-body"><div class="blog-date">📅 May 20, 2026</div><div class="blog-title">The 50-30-20 Budget Rule: A Filipino's Complete Guide to Making It Work</div><p class="blog-excerpt">Breaking down the most popular budgeting rule and how to apply it to a Philippine income and lifestyle.</p><a href="#" class="blog-read">Read Article →</a></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#1A5276,#148F77)">📈<div class="blog-tag">Investing</div></div>
+        <div class="blog-body"><div class="blog-date">📅 May 15, 2026</div><div class="blog-title">Pag-IBIG MP2 vs Stock Market: Where Should Filipinos Put Their Money First?</div><p class="blog-excerpt">A side-by-side comparison to help you decide which investment suits your situation best.</p><a href="#" class="blog-read">Read Article →</a></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#6C3483,#A569BD)">🏢<div class="blog-tag">Business</div></div>
+        <div class="blog-body"><div class="blog-date">📅 May 8, 2026</div><div class="blog-title">5 Small Business Ideas Perfect for Returning OFWs With ₱50,000 Capital</div><p class="blog-excerpt">Low-capital, high-potential business ideas for OFWs who are ready to come home and build something.</p><a href="#" class="blog-read">Read Article →</a></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb" style="background:linear-gradient(135deg,#922B21,#E74C3C)">💳<div class="blog-tag">Financial Planning</div></div>
+        <div class="blog-body"><div class="blog-date">📅 May 1, 2026</div><div class="blog-title">How to Get Out of Debt in the Philippines: A Step-by-Step Action Plan</div><p class="blog-excerpt">From the avalanche method to setting family boundaries — a realistic guide to becoming debt-free.</p><a href="#" class="blog-read">Read Article →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-label" style="color:var(--gold2)">Free Financial Tips</div>
+    <h2 class="section-title">Join 2,000+ Filipino Readers</h2>
+    <p>Get weekly money-saving tips, financial strategies, and exclusive discounts delivered straight to your inbox. 100% free, unsubscribe anytime.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="Enter your email address"/>
+      <button class="btn btn-gold" onclick="showToast('✅ Subscribed! Check your inbox.')">Subscribe</button>
+    </div>
+    <p class="nl-note">🔒 No spam. We respect your privacy. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">We'd Love to Hear From You</h2>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-form">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy);margin-bottom:20px">Send Us a Message</h3>
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Juan dela Cruz"/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="juan@email.com"/></div>
+        <div class="form-group"><label>Topic</label>
+          <select>
+            <option>General Inquiry</option>
+            <option>Order / Download Issue</option>
+            <option>Refund Request</option>
+            <option>Bulk Purchase</option>
+            <option>Partnership</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="How can we help you?"></textarea></div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="showToast('✅ Message sent! We\'ll reply within 24 hours.')">Send Message 📨</button>
+      </div>
+      <div>
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p>Have questions about our eBooks or need help with your order? We're here to help!</p>
+          <div class="contact-items">
+            <div class="contact-item"><div class="ci-icon">📧</div><div class="ci-text"><strong>Email</strong>jbrilledigitallibrary@gmail.com</div></div>
+            <div class="contact-item"><div class="ci-icon">📱</div><div class="ci-text"><strong>GCash / Viber</strong>+63 9XX XXX XXXX</div></div>
+            <div class="contact-item"><div class="ci-icon">⏰</div><div class="ci-text"><strong>Response Time</strong>Within 24 hours (Mon–Sat)</div></div>
+            <div class="contact-item"><div class="ci-icon">📍</div><div class="ci-text"><strong>Based in</strong>Philippines 🇵🇭</div></div>
+          </div>
+          <div style="margin-bottom:24px">
+            <p style="font-size:.85rem;font-weight:600;color:var(--navy);margin-bottom:10px">Follow Us</p>
+            <div class="social-links">
+              <a href="#" class="social-link" title="Facebook">f</a>
+              <a href="#" class="social-link" title="Instagram">📷</a>
+              <a href="#" class="social-link" title="TikTok">🎵</a>
+              <a href="#" class="social-link" title="YouTube">▶</a>
+            </div>
+          </div>
+        </div>
+        <div class="faq">
+          <h3>Frequently Asked Questions</h3>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How do I receive my eBook after purchase? <span>+</span></div><div class="faq-a">After payment is confirmed, a download link will be sent to your email immediately. You can also find your download in your account dashboard under "Order History."</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What payment methods do you accept? <span>+</span></div><div class="faq-a">We accept GCash, Maya, Bank Transfer (BDO, BPI, UnionBank), PayPal, and all major credit/debit cards.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I read the eBook on my phone? <span>+</span></div><div class="faq-a">Absolutely! Our eBooks are in PDF format, readable on any device — Android, iPhone, tablet, laptop, or desktop computer.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is there a refund policy? <span>+</span></div><div class="faq-a">Yes! We offer a 7-day money-back guarantee. If you're not satisfied with your purchase, contact us and we'll process your refund promptly.</div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I share the eBook with others? <span>+</span></div><div class="faq-a">Each purchase is for personal use only. For group, school, or corporate purchases, please contact us for special bulk pricing.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">JB</div>
+          <div class="logo-text">JBrille Digital Library<span>Financial eBooks for Filipinos</span></div>
+        </a>
+        <p>Practical and affordable financial education for every Filipino — wherever you are in the world.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">f</a>
+          <a href="#" class="social-link">📷</a>
+          <a href="#" class="social-link">🎵</a>
+          <a href="#" class="social-link">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#shop">Shop eBooks</a></li>
+          <li><a href="#about">About the Author</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#" onclick="showPopup()">Free Sample</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul class="footer-links">
+          <li><a href="#shop">💰 Personal Finance</a></li>
+          <li><a href="#shop">📊 Budgeting</a></li>
+          <li><a href="#shop">✈️ OFW Guides</a></li>
+          <li><a href="#shop">🏢 Business & Entrepreneurship</a></li>
+          <li><a href="#shop">📈 Investing</a></li>
+          <li><a href="#shop">💡 Financial Literacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <div class="footer-contact-item">📧 jbrilledigitallibrary@gmail.com</div>
+          <div class="footer-contact-item">📍 Philippines 🇵🇭</div>
+          <div class="footer-contact-item">⏰ Mon–Sat, 8AM–8PM PHT</div>
+          <div class="footer-contact-item" style="margin-top:12px;font-weight:600;color:var(--gold)">Payment Methods:</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <span style="background:rgba(255,255,255,.1);border-radius:6px;padding:4px 8px;font-size:.72rem;color:rgba(255,255,255,.6)">GCash</span>
+            <span style="background:rgba(255,255,255,.1);border-radius:6px;padding:4px 8px;font-size:.72rem;color:rgba(255,255,255,.6)">Maya</span>
+            <span style="background:rgba(255,255,255,.1);border-radius:6px;padding:4px 8px;font-size:.72rem;color:rgba(255,255,255,.6)">PayPal</span>
+            <span style="background:rgba(255,255,255,.1);border-radius:6px;padding:4px 8px;font-size:.72rem;color:rgba(255,255,255,.6)">Bank</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © 2026 JBrille Digital Library. All Rights Reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- LEAD MAGNET POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-top">
+      <h3>Get Your FREE Sample eBook!</h3>
+      <p>Download a free chapter of our bestselling Balikbayan Blueprint</p>
+    </div>
+    <div class="popup-body">
+      <p>Join thousands of Filipinos already on their path to financial freedom. Enter your email to receive your free sample instantly.</p>
+      <input class="popup-input" type="email" placeholder="Enter your email address"/>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;border-radius:50px" onclick="showToast('📧 Free sample sent to your email!');closePopup()">📥 Send Me the Free Sample</button>
+      <p class="popup-note">No spam. Unsubscribe anytime. 🔒 Privacy protected.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CART & BACK TO TOP -->
+<div class="cart-icon" onclick="showToast('🛒 Cart opened!')">
+  🛒<div class="cart-count" id="cartCount">0</div>
+</div>
+<button class="back-top" id="backTop" onclick="scrollToTop()">↑</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Book Data ──────────────────────────────────────────────────────────────────
+const books = [
+  {
+    id:1, category:'ofw', bestseller:true,
+    color:'linear-gradient(135deg,#0D3B6E,#1A5276)',
+    title:'Balikbayan Blueprint',
+    subtitle:'The OFW\'s Complete Savings Guide',
+    desc:'The ultimate guide for OFWs who want to save smart, invest wisely, and come home for good.',
+    price:199, oldPrice:399,
+    rating:'4.9', reviews:128,
+    takeaways:['Build your Freedom Number','The 50-30-20 Rule for OFWs','Remittance fee-saving strategies','Philippine investment options','12-month countdown plan'],
+    toc:['Chapter 1: Know Your Numbers','Chapter 2: The 50-30-20 Rule','Chapter 3: Remittance Smarts','Chapter 4: Emergency Fund','Chapter 5: Invest Abroad','Chapter 6: Real Estate','Chapter 7: Avoiding Debt','Bonus: Financial Worksheets'],
+    pages:20, format:'PDF'
+  },
+  {
+    id:2, category:'budgeting', bestseller:false,
+    color:'linear-gradient(135deg,#C9973A,#8B6914)',
+    title:'Budget Bida',
+    subtitle:'Mastering Your Monthly Budget',
+    desc:'A simple, no-nonsense budgeting system designed for the Filipino lifestyle and income.',
+    price:149, oldPrice:299,
+    rating:'4.8', reviews:96,
+    takeaways:['Zero-based budgeting for Filipinos','Envelope method explained','Tracking apps and tools','Cutting expenses without sacrifice','Building good financial habits'],
+    toc:['Chapter 1: Why Budget?','Chapter 2: Know Your Income','Chapter 3: Fixed vs Variable Expenses','Chapter 4: The Envelope Method','Chapter 5: Digital Tools'],
+    pages:18, format:'PDF'
+  },
+  {
+    id:3, category:'finance', bestseller:false,
+    color:'linear-gradient(135deg,#1B4F72,#2E86C1)',
+    title:'Piso Piso Papalago',
+    subtitle:'Financial Literacy for Filipinos',
+    desc:'Start your financial journey from zero. Perfect for beginners who want to understand money, savings, and debt.',
+    price:129, oldPrice:249,
+    rating:'4.7', reviews:74,
+    takeaways:['What is financial literacy?','Good debt vs bad debt','Building credit score in PH','Emergency fund basics','Understanding bank accounts'],
+    toc:['Chapter 1: Money Basics','Chapter 2: Banking in the Philippines','Chapter 3: Understanding Debt','Chapter 4: Your First Savings Goal','Chapter 5: Next Steps'],
+    pages:16, format:'PDF'
+  },
+  {
+    id:4, category:'business', bestseller:true,
+    color:'linear-gradient(135deg,#6C3483,#A569BD)',
+    title:'Negosyo Blueprint',
+    subtitle:'Start Your Business in the Philippines',
+    desc:'A step-by-step guide to starting, registering, and growing a small business in the Philippines.',
+    price:249, oldPrice:499,
+    rating:'4.9', reviews:112,
+    takeaways:['Choosing the right business idea','DTI/SEC registration guide','Basic bookkeeping for beginners','Marketing on a small budget','Common mistakes to avoid'],
+    toc:['Chapter 1: Finding Your Business Idea','Chapter 2: Market Research','Chapter 3: Registration & Legal','Chapter 4: Funding Your Business','Chapter 5: Marketing 101'],
+    pages:24, format:'PDF'
+  },
+  {
+    id:5, category:'investing', bestseller:false,
+    color:'linear-gradient(135deg,#148F77,#1ABC9C)',
+    title:'Mamuhunan Tayo',
+    subtitle:'Beginner\'s Guide to Philippine Investments',
+    desc:'Understand stocks, UITFs, Pag-IBIG MP2, and more — written in plain Filipino language for beginners.',
+    price:179, oldPrice:349,
+    rating:'4.8', reviews:88,
+    takeaways:['Pag-IBIG MP2 step-by-step','Opening a COL Financial account','What are UITFs and mutual funds?','PSE stocks for beginners','Risk management basics'],
+    toc:['Chapter 1: Why Invest?','Chapter 2: Pag-IBIG MP2','Chapter 3: Philippine Stock Exchange','Chapter 4: UITFs & Mutual Funds','Chapter 5: Building Your Portfolio'],
+    pages:22, format:'PDF'
+  },
+  {
+    id:6, category:'ofw', bestseller:false,
+    color:'linear-gradient(135deg,#922B21,#E74C3C)',
+    title:'OFW Debt-Free',
+    subtitle:'Escape the Debt Trap Abroad',
+    desc:'Practical guide for OFWs struggling with remittance obligations, family debt, and financial pressure.',
+    price:159, oldPrice:319,
+    rating:'4.7', reviews:67,
+    takeaways:['The debt avalanche method','Setting remittance boundaries','Talking to family about money','Emergency fund for OFWs','Credit card debt elimination'],
+    toc:['Chapter 1: Understanding Your Debt','Chapter 2: The Avalanche Method','Chapter 3: Family Conversations','Chapter 4: Rebuilding Your Credit','Chapter 5: Staying Debt-Free'],
+    pages:18, format:'PDF'
+  },
+];
+
+let cartCount = 0;
+
+// ── Render Books ───────────────────────────────────────────────────────────────
+function renderBooks(filter='all'){
+  const grid = document.getElementById('booksGrid');
+  const filtered = filter==='all' ? books : books.filter(b=>b.category===filter);
+  grid.innerHTML = filtered.map(b=>`
+    <div class="book-item" data-cat="${b.category}">
+      <div class="book-cover" style="background:${b.color}20">
+        ${b.bestseller?'<div class="bestseller-tag">🔥 Bestseller</div>':''}
+        <div class="book-cover-inner" style="background:${b.color}">
+          <div class="cover-title">${b.title}</div>
+          <div class="cover-sub">${b.subtitle}</div>
+        </div>
+      </div>
+      <div class="book-info">
+        <div class="book-category-tag">${b.category.toUpperCase()}</div>
+        <div class="stars">★★★★★ <span style="color:var(--gray);font-size:.75rem">(${b.reviews})</span></div>
+        <div class="book-name">${b.title}</div>
+        <div class="book-desc">${b.desc}</div>
+        <div class="book-footer">
+          <div class="book-price">₱${b.price} <s>₱${b.oldPrice}</s></div>
+          <div style="display:flex;gap:6px">
+            <button class="buy-btn" onclick="openModal(${b.id})">View Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterBooks(cat, el){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderBooks(cat);
+}
+
+// ── Modal ──────────────────────────────────────────────────────────────────────
+function openModal(id){
+  const b = books.find(x=>x.id===id);
+  if(!b)return;
+  const save = Math.round((1-b.price/b.oldPrice)*100);
+  document.getElementById('modalContent').innerHTML = `
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-inner">
+      <div class="modal-left">
+        <div class="modal-cover" style="background:${b.color}">
+          <div class="cover-title">${b.title}</div>
+          <div class="cover-sub">${b.subtitle}</div>
+        </div>
+        <div class="modal-badges">
+          <div class="modal-badge"><span>📄</span><div class="mb-text">${b.pages} Pages · PDF Format</div></div>
+          <div class="modal-badge"><span>⚡</span><div class="mb-text">Instant Download</div></div>
+          <div class="modal-badge"><span>📱</span><div class="mb-text">Read on Any Device</div></div>
+          <div class="modal-badge"><span>↩️</span><div class="mb-text">7-Day Money-Back Guarantee</div></div>
+        </div>
+      </div>
+      <div class="modal-right">
+        <div class="modal-cat">${b.category.toUpperCase()}</div>
+        <h2 class="modal-title">${b.title}: ${b.subtitle}</h2>
+        <div class="modal-rating"><span style="color:var(--gold)">★★★★★</span> <strong>${b.rating}</strong> <span style="color:var(--gray);font-size:.82rem">(${b.reviews} reviews)</span></div>
+        <p class="modal-desc">${b.desc} Written by Jao Brille M. Ubias — a government employee and small business owner who has lived these lessons firsthand.</p>
+        <div class="modal-takeaways">
+          <h4>📌 Key Takeaways</h4>
+          <ul class="takeaway-list">${b.takeaways.map(t=>`<li>${t}</li>`).join('')}</ul>
+          <h4>📚 Table of Contents</h4>
+          <ul class="takeaway-list" style="margin-bottom:20px">${b.toc.map(t=>`<li>${t}</li>`).join('')}</ul>
+        </div>
+        <div class="modal-price-row">
+          <div class="modal-price">₱${b.price} <s>₱${b.oldPrice}</s></div>
+          <div class="modal-save">Save ${save}%</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-gold" onclick="addToCart();closeModal()" style="flex:1;justify-content:center">🛒 Buy Now – ₱${b.price}</button>
+          <button class="wishlist-btn" onclick="showToast('❤️ Added to wishlist!')">♡</button>
+        </div>
+        <div class="payment-icons">
+          <span style="font-size:.75rem;color:var(--gray)">Pay with:</span>
+          <span class="payment-icon">GCash</span>
+          <span class="payment-icon">Maya</span>
+          <span class="payment-icon">PayPal</span>
+          <span class="payment-icon">Card</span>
+          <span class="payment-icon">Bank</span>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.getElementById('productModal').addEventListener('click',function(e){
+  if(e.target===this)closeModal();
+});
+
+// ── Popup ──────────────────────────────────────────────────────────────────────
+function showPopup(){document.getElementById('popup').classList.add('open');document.body.style.overflow='hidden'}
+function closePopup(){document.getElementById('popup').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('popup').addEventListener('click',function(e){if(e.target===this)closePopup()});
+setTimeout(()=>showPopup(),5000);
+
+// ── Toast ──────────────────────────────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ── Cart ───────────────────────────────────────────────────────────────────────
+function addToCart(){
+  cartCount++;
+  document.getElementById('cartCount').textContent=cartCount;
+  showToast('🛒 Added to cart! Complete your purchase via GCash or Maya.');
+}
+
+// ── FAQ ────────────────────────────────────────────────────────────────────────
+function toggleFaq(el){
+  const a=el.nextElementSibling;
+  const icon=el.querySelector('span');
+  a.classList.toggle('open');
+  icon.textContent=a.classList.contains('open')?'−':'+';
+}
+
+// ── Nav scroll ─────────────────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+  document.getElementById('backTop').classList.toggle('show',window.scrollY>400);
+});
+
+// ── Mobile menu ────────────────────────────────────────────────────────────────
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+
+// ── Back to top ────────────────────────────────────────────────────────────────
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+
+// ── Init ───────────────────────────────────────────────────────────────────────
+renderBooks();
+</script>
+</body>
+</html>
